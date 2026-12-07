@@ -9,277 +9,277 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     <style>
       :root {
-      --mauve: #a57491;
-      --dark: #3b2937;
-      --cream: #fff7f5;
-      --pink: #e8c7d7
+        --mauve: #a57491;
+        --dark: #3b2937;
+        --cream: #fff7f5;
+        --pink: #e8c7d7
       }
       * {
-      box-sizing: border-box
+        box-sizing: border-box
       }
       html {
-      scroll-behavior: smooth
+        scroll-behavior: smooth
       }
       body {
-      margin: 0;
-      background: var(--mauve);
-      color: var(--cream);
-      font: 16px/1.6 'DM Sans',sans-serif
+        margin: 0;
+        background: var(--mauve);
+        color: var(--cream);
+        font: 16px/1.6 'DM Sans',sans-serif
       }
       a {
-      color: inherit
+        color: inherit
       }
       a:focus-visible,button:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 4px
+        outline: 3px solid #fff;
+        outline-offset: 4px
       }
       header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      padding: 16px clamp(20px,5vw,70px);
-      background: #473047;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 14px #38233325
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 16px clamp(20px,5vw,70px);
+        background: #473047;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 2px 14px #38233325
       }
       header>a {
-      font-family: Georgia,serif;
-      font-size: 25px;
-      text-decoration: none;
-      white-space: nowrap
+        font-family: Georgia,serif;
+        font-size: 25px;
+        text-decoration: none;
+        white-space: nowrap
       }
       header small {
-      font: 10px 'DM Sans',sans-serif;
-      letter-spacing: .14em;
-      display: block;
-      text-transform: uppercase
+        font: 10px 'DM Sans',sans-serif;
+        letter-spacing: .14em;
+        display: block;
+        text-transform: uppercase
       }
       nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap
       }
       nav a {
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600
       }
       nav a:hover {
-      text-decoration: underline
+        text-decoration: underline
       }
       main {
-      max-width: 1500px;
-      margin: auto
+        max-width: 1500px;
+        margin: auto
       }
       .intro {
-      text-align: center;
-      padding: 25px 24px 6px
+        text-align: center;
+        padding: 25px 24px 6px
       }
       .intro p {
-      font-size: 11px;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-      margin: 0 0 14px
+        font-size: 11px;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+        margin: 0 0 14px
       }
       .intro h1 {
-      font: italic 400 clamp(26px,4vw,46px) Georgia,serif;
-      margin: 0 0 12px
+        font: italic 400 clamp(26px,4vw,46px) Georgia,serif;
+        margin: 0 0 12px
       }
       .intro a {
-      font-size: 13px
+        font-size: 13px
       }
       .viewer {
-      padding: 12px clamp(12px,3vw,44px) 44px
+        padding: 12px clamp(12px,3vw,44px) 44px
       }
       .frame {
-      background: #f3dce4;
-      border: 8px solid #e5c8d7;
-      box-shadow: 0 18px 45px #49304550;
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-      min-height: 65vh
+        background: #f3dce4;
+        border: 8px solid #e5c8d7;
+        box-shadow: 0 18px 45px #49304550;
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        min-height: 65vh
       }
       .frame iframe {
-      border: 0;
-      width: 100%;
-      height: min(80vh,850px);
-      min-height: 500px;
-      display: block;
-      background: #f1d5e0
+        border: 0;
+        width: 100%;
+        height: min(80vh,850px);
+        min-height: 500px;
+        display: block;
+        background: #f1d5e0
       }
       .frame-fallback {
-      text-align: center;
-      font-size: 13px;
-      padding: 15px;
-      background: #533b50
+        text-align: center;
+        font-size: 13px;
+        padding: 15px;
+        background: #533b50
       }
       .frame-fallback a {
-      font-weight: 700
+        font-weight: 700
       }
       section {
-      scroll-margin-top: 85px
+        scroll-margin-top: 85px
       }
       .section {
-      padding: 54px clamp(24px,5vw,70px);
-      border-top: 1px solid #ffffff50
+        padding: 54px clamp(24px,5vw,70px);
+        border-top: 1px solid #ffffff50
       }
       .section h2 {
-      font: italic 400 clamp(33px,5vw,58px) Georgia,serif;
-      margin: 0 0 14px
+        font: italic 400 clamp(33px,5vw,58px) Georgia,serif;
+        margin: 0 0 14px
       }
       .section>p {
-      max-width: 800px
+        max-width: 800px
       }
       .categories {
-      display: grid;
-      grid-template-columns: repeat(4,minmax(0,1fr));
-      gap: 14px;
-      margin-top: 25px
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 14px;
+        margin-top: 25px
       }
       .category {
-      border: 1px solid #edd6e1;
-      border-radius: 3px;
-      padding: 20px;
-      background: #593d52
+        border: 1px solid #edd6e1;
+        border-radius: 3px;
+        padding: 20px;
+        background: #593d52
       }
       .category h3 {
-      font: italic 400 24px Georgia,serif;
-      margin: 0 0 8px
+        font: italic 400 24px Georgia,serif;
+        margin: 0 0 8px
       }
       .category p {
-      font-size: 13px;
-      margin: 0
+        font-size: 13px;
+        margin: 0
       }
       .category span {
-      display: block;
-      color: #edd3e0;
-      font-size: 11px;
-      margin-top: 10px
+        display: block;
+        color: #edd3e0;
+        font-size: 11px;
+        margin-top: 10px
       }
       .code {
-      background: #f6e8ed;
-      color: #3b2937
+        background: #f6e8ed;
+        color: #3b2937
       }
       .code-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 18px;
-      margin-top: 25px
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 18px;
+        margin-top: 25px
       }
       .code article {
-      background: #fff;
-      padding: 12px
+        background: #fff;
+        padding: 12px
       }
       .code img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: contain;
-      background: #f5edf0
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: contain;
+        background: #f5edf0
       }
       .code h3 {
-      font-size: 16px;
-      margin: 13px 0 4px
+        font-size: 16px;
+        margin: 13px 0 4px
       }
       .code article p {
-      font-size: 12px;
-      margin: 0 0 8px
+        font-size: 12px;
+        margin: 0 0 8px
       }
       footer {
-      padding: 27px clamp(24px,5vw,70px);
-      background: #473047;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap
+        padding: 27px clamp(24px,5vw,70px);
+        background: #473047;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap
       }
       @media(max-width:850px) {
-      header {
-      flex-wrap: wrap
-      }
-      .categories {
-      grid-template-columns: repeat(2,1fr)
-      }
-      .code-grid {
-      grid-template-columns: 1fr 1fr
-      }
+        header {
+          flex-wrap: wrap
+        }
+        .categories {
+          grid-template-columns: repeat(2,1fr)
+        }
+        .code-grid {
+          grid-template-columns: 1fr 1fr
+        }
       }
       @media(max-width:570px) {
-      .categories,.code-grid {
-      grid-template-columns: 1fr
-      }
-      .frame iframe {
-      height: 60vh;
-      min-height: 420px
-      }
-      nav {
-      gap: 11px
-      }
-      .intro {
-      padding-top: 18px
-      }
+        .categories,.code-grid {
+          grid-template-columns: 1fr
+        }
+        .frame iframe {
+          height: 60vh;
+          min-height: 420px
+        }
+        nav {
+          gap: 11px
+        }
+        .intro {
+          padding-top: 18px
+        }
       }
       .skills-section {
-      background: #a57491
+        background: #a57491
       }
       .skill-stack {
-      max-width: 830px;
-      margin: 30px auto 0;
-      display: grid;
-      gap: 13px
+        max-width: 830px;
+        margin: 30px auto 0;
+        display: grid;
+        gap: 13px
       }
       .skill-row {
-      background: #593d52;
-      border: 1px solid #e8c7d7;
-      border-radius: 8px;
-      padding: 21px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      flex-wrap: wrap
+        background: #593d52;
+        border: 1px solid #e8c7d7;
+        border-radius: 8px;
+        padding: 21px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        flex-wrap: wrap
       }
       .skill-heading {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 220px
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 220px
       }
       .skill-heading img {
-      width: 32px;
-      height: 32px;
-      object-fit: contain
+        width: 32px;
+        height: 32px;
+        object-fit: contain
       }
       .skill-heading h3 {
-      font: italic 400 24px Georgia,serif;
-      margin: 0
+        font: italic 400 24px Georgia,serif;
+        margin: 0
       }
       .tool-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end
       }
       .tool-list span {
-      border: 1px solid #dbc0cd;
-      border-radius: 20px;
-      padding: 5px 10px;
-      font-size: 12px;
-      background: #765369
+        border: 1px solid #dbc0cd;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 12px;
+        background: #765369
       }
       @media(max-width:700px) {
-      .skill-row {
-      align-items: flex-start;
-      flex-direction: column
-      }
-      .tool-list {
-      justify-content: flex-start
-      }
+        .skill-row {
+          align-items: flex-start;
+          flex-direction: column
+        }
+        .tool-list {
+          justify-content: flex-start
+        }
       }
     </style>
   </head>
