@@ -1,19 +1,17 @@
 
-// Get all navigation buttons
+// navigation buttons
 const buttons = document.querySelectorAll("nav button");
 
-// Get all portfolio pages
+// portfolio pages
 const pages = document.querySelectorAll(".page");
 
-// Go through each navigation button
+// navigation button
 buttons.forEach(button => {
 
   button.addEventListener("click", () => {
 
-    // Get the page connected to the button
     const targetPage = button.dataset.page;
 
-    // Remove the active style from all buttons
     buttons.forEach(btn => {
       btn.classList.remove("active");
       btn.removeAttribute("aria-current");
