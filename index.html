@@ -309,6 +309,123 @@ footer {
         white-space: nowrap;
         vertical-align: baseline;
       }
+  
+      /* Home */
+      .intro-profile {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 75px);
+        padding: 90px clamp(28px, 6vw, 95px) 70px;
+      }
+      .hero-photo-stack {
+        position: relative;
+        width: calc(100% - 55px);
+        max-width: 400px;
+        aspect-ratio: 4 / 5;
+        margin: 0 0 0 55px;
+        isolation: isolate;
+      }
+      .hero-photo-stack .film-layer,
+      .hero-photo-stack .hero-photo {
+        position: absolute;
+        inset: 0;
+        border: 12px solid #111;
+        background: #181617;
+        border-radius: 0;
+        box-shadow: 3px 10px 18px #2d1b2a45;
+        overflow: visible;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        min-height: 0;
+      }
+      .hero-photo-stack .film-layer::before,
+      .hero-photo-stack .hero-photo::before {
+        content: "FUJI NPH400";
+        position: absolute;
+        inset: auto 12px auto auto;
+        top: -12px;
+        color: #8a8585;
+        font: 9px/12px monospace;
+        letter-spacing: .09em;
+        white-space: nowrap;
+        z-index: 2;
+      }
+      .hero-photo-stack .film-layer::after,
+      .hero-photo-stack .hero-photo::after {
+        content: "4008";
+        position: absolute;
+        bottom: -12px;
+        left: 10px;
+        color: #8a8585;
+        font: 9px/12px monospace;
+        letter-spacing: .06em;
+        z-index: 2;
+      }
+      .hero-photo-stack .layer-1 { transform: translate(-54px, -54px); z-index: 1; }
+      .hero-photo-stack .layer-2 { transform: translate(-45px, -45px); z-index: 2; }
+      .hero-photo-stack .layer-3 { transform: translate(-36px, -36px); z-index: 3; }
+      .hero-photo-stack .layer-4 { transform: translate(-27px, -27px); z-index: 4; }
+      .hero-photo-stack .layer-5 { transform: translate(-18px, -18px); z-index: 5; }
+      .hero-photo-stack .layer-6 { transform: translate(-9px, -9px); z-index: 6; }
+      .hero-photo-stack .hero-photo { z-index: 7; overflow: hidden; }
+      .hero-photo-stack .hero-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: center;
+      }
+      .intro-profile .hero-name h1 {
+        margin: 0;
+        font: italic 400 clamp(24px, 4.5vw, 65px)/1.12 Georgia, serif;
+        white-space: nowrap;
+        max-width: none;
+      }
+      /* Portfolio */
+      #producing h2, #art h2, #photography h2, #pr h2, #code h2 {
+        margin-bottom: 30px;
+      }
+      #producing .work-grid, #art .work-grid,
+      #photography .work-grid, #pr .work-grid {
+        margin-top: 14px;
+      }
+      /* Creative Code */
+      #code {
+        background: var(--mauve);
+        color: var(--cream);
+      }
+      #code .code-card {
+        background: #fff;
+        color: var(--dark);
+      }
+      @media (max-width: 900px) {
+        .intro-profile {
+          grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+          gap: 25px;
+          padding-top: 75px;
+        }
+        .intro-profile .hero-name h1 { font-size: clamp(23px, 4vw, 38px); }
+      }
+      @media (max-width: 680px) {
+        .intro-profile {
+          grid-template-columns: 1fr;
+          padding-top: 95px;
+          text-align: center;
+        }
+        .hero-photo-stack {
+          width: calc(100% - 40px);
+          max-width: 300px;
+          margin: 0 auto 25px;
+        }
+        .hero-photo-stack .layer-1 { transform: translate(-36px, -36px); }
+        .hero-photo-stack .layer-2 { transform: translate(-30px, -30px); }
+        .hero-photo-stack .layer-3 { transform: translate(-24px, -24px); }
+        .hero-photo-stack .layer-4 { transform: translate(-18px, -18px); }
+        .hero-photo-stack .layer-5 { transform: translate(-12px, -12px); }
+        .hero-photo-stack .layer-6 { transform: translate(-6px, -6px); }
+        .intro-profile .hero-name h1 { font-size: clamp(23px, 6vw, 36px); }
+      }
   </style>
 </head>
 <body>
@@ -334,8 +451,16 @@ footer {
   </header>
   <main>
     <section id="home" class="intro intro-profile">
-      <div class="hero-photo">
-        <img src="assets/olivia-headshot.jpg" onerror="this.style.display='none'" alt="Professional headshot of Olivia S. Watson">
+      <div class="hero-photo-stack">
+        <span class="film-layer layer-1" aria-hidden="true"></span>
+        <span class="film-layer layer-2" aria-hidden="true"></span>
+        <span class="film-layer layer-3" aria-hidden="true"></span>
+        <span class="film-layer layer-4" aria-hidden="true"></span>
+        <span class="film-layer layer-5" aria-hidden="true"></span>
+        <span class="film-layer layer-6" aria-hidden="true"></span>
+        <div class="hero-photo">
+          <img src="assets/olivia-headshot.jpg" alt="Professional headshot of Olivia S. Watson">
+        </div>
       </div>
       <div class="hero-name">
         <h1>Olivia S. Watson</h1>
@@ -499,7 +624,7 @@ footer {
     </section>
 
     <!-- Creative Code -->
-    <section id="code" class="section alt">
+    <section id="code" class="section">
       <h2>Creative Code</h2>
       <div class="code-grid"><article class="code-card"><img src="./bouncing%20balls.png" alt="Bouncing Ball Simulation screenshot" loading="lazy"><h3>Bouncing Ball Simulation</h3><p>Creative coding and animation</p></article>
 <article class="code-card"><img src="./Weather%20Data%20Visualization.png" alt="Weather Data Visualization screenshot" loading="lazy"><h3>Weather Data Visualization</h3><p>JavaScript and weather data</p></article>
