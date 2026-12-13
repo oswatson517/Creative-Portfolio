@@ -474,6 +474,28 @@ footer {
           white-space: normal;
         }
       }
+  
+      /* Home image */
+      .hero-photo-stack {
+        position: relative;
+        width: 100%;
+        max-width: 445px;
+        aspect-ratio: auto;
+        margin: 0;
+        isolation: auto;
+      }
+      .hero-photo-stack .stacked-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+      @media (max-width: 900px) {
+        .hero-photo-stack { width: 100%; margin: 0; }
+      }
+      @media (max-width: 680px) {
+        .hero-photo-stack { width: 100%; max-width: 330px; margin: 0 auto 20px; }
+      }
   </style>
 </head>
 <body>
@@ -500,15 +522,7 @@ footer {
   <main>
     <section id="home" class="intro intro-profile">
       <div class="hero-photo-stack">
-        <div class="photo-frame frame-1" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-2" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-3" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-4" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-5" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-6" aria-hidden="true"><img src="assets/olivia-headshot.jpg" alt=""></div>
-        <div class="photo-frame frame-main">
-          <img src="assets/olivia-headshot.jpg" alt="Professional headshot of Olivia S. Watson">
-        </div>
+        <img class="stacked-photo" src="https://static.wixstatic.com/media/eb601c_3deb8d4aa758485f85cc965641b60a62~mv2.png" alt="Olivia S. Watson's portrait repeated in a stack of black film frames">
       </div>
       <div class="hero-name">
         <h1>Olivia S. Watson</h1>
