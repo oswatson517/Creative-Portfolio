@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bouncing Ball Simulation | Creative Code</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #a57491; color: #fff7f5; font: 16px/1.5 Arial, sans-serif; }
+    main { width: min(920px, 94%); margin: 30px auto; }
+    h1 { font: italic 40px Georgia, serif; margin-bottom: 10px; }
+    a { color: inherit; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 20px 0; }
+    label { display: flex; align-items: center; gap: 10px; }
+    button { border: 1px solid #d9b6c9; padding: 10px 14px; border-radius: 5px; cursor: pointer; color: #3b2937; background: #fff7f5; }
+    canvas { display: block; width: 100%; height: auto; background: #231a30; border: 1px solid #f6e8ed; border-radius: 5px; touch-action: none; }
+    .note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#code">← Back to Creative Code</a>
+    <h1>Bouncing Ball Playground</h1>
+    <p>An interactive version of my bouncing-ball animation. Adjust the gravity and bounce strength, then click inside the canvas to add more balls.</p>
+    <div class="controls">
+      <label>Gravity <input id="gravity" type="range" min="0" max="1" step=".05" value=".35"></label>
+      <label>Bounce <input id="bounce" type="range" min=".3" max=".99" step=".01" value=".82"></label>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+    <canvas id="world" width="840" height="470" aria-label="Interactive bouncing balls"></canvas>
+    <p class="note">Click or tap anywhere in the canvas to create another ball.</p>
+  </main>
+  <script>
+    const canvas = document.getElementById('world');
+    const ctx = canvas.getContext('2d');
+    const gravity = document.getElementById('gravity');
+    const bounce = document.getElementById('bounce');
+    const colors = ['#f5a5bd', '#f8ce82', '#7bd3bf', '#98bff2', '#c6a0e4'];
+    let balls = [];
+    let paused = false;
+
+    function addBall(x, y) {
+      balls.push({
+        x, y,
+        radius: 12 + Math.random() * 14,
+        vx: (Math.random() - .5) * 7,
+        vy: -2 - Math.random() * 4,
+        color: colors[balls.length % colors.length]
+      });
+    }
+
+    function reset() {
+      balls = [];
+      for (let i = 0; i < 7; i++) {
+        addBall(100 + i * 95, 90 + (i % 3) * 40);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', event => {
+      const rect = canvas.getBoundingClientRect();
+      addBall(
+        (event.clientX - rect.left) * canvas.width / rect.width,
+        (event.clientY - rect.top) * canvas.height / rect.height
+      );
+    });
+
+    document.getElementById('pause').addEventListener('click', event => {
+      paused = !paused;
+      event.currentTarget.textContent = paused ? 'Play' : 'Pause';
+    });
+    document.getElementById('reset').addEventListener('click', reset);
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#231a30';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const ball of balls) {
+        if (!paused) {
+          ball.vy += Number(gravity.value);
+          ball.x += ball.vx;
+          ball.y += ball.vy;
+          const energy = Number(bounce.value);
+
+          if (ball.x - ball.radius < 0) {
+            ball.x = ball.radius;
+            ball.vx *= -energy;
+          }
+          if (ball.x + ball.radius > canvas.width) {
+            ball.x = canvas.width - ball.radius;
+            ball.vx *= -energy;
+          }
+          if (ball.y + ball.radius > canvas.height) {
+            ball.y = canvas.height - ball.radius;
+            ball.vy *= -energy;
+            if (Math.abs(ball.vy) < .8) ball.vy = -1.5;
+          }
+          if (ball.y - ball.radius < 0) {
+            ball.y = ball.radius;
+            ball.vy *= -energy;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fillStyle = ball.color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff7f5';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    reset();
+    animate();
+  </script>
+</body>
+</html>
