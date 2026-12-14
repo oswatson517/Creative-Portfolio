@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Tudy’s Weeping Willow | Olivia S. Watson</title>
+        <link href="style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="#home">TUDY’S <span>  </span> WEEPING WILLOW</a>
+            <nav>
+                <a href="#context">The Issue</a>
+                <a href="#survey">Findings</a>
+                <a href="#artist">The Artwork</a>
+                <a href="#explore">Explore</a>
+                <a href="#sources">Research</a>
+            </nav>
+        </header>
+        <main id="home">
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">AN INDEPENDENT DIGITAL EXHIBITION · OLIVIA S. WATSON</p>
+                    <h1>The Danger Of<br/><em>A Single Story.</em></h1>
+                    <p class="subtitle">Universities’ Weaponization of Nostalgia: African American Narratives and the Danger of a Single Story</p>
+                    <p>Whose stories are we taught to remember? Whose stories are we taught to forget?</p>
+                    <a class="cta" href="#context">Begin the exhibition ↓</a>
+                </div>
+                <div class="opening-note">
+                    <p class="eyebrow">TUDY’S WEEPING WILLOW / 2025–2026</p>
+                    <h2>Memory. Representation. Power.</h2>
+                    <p>What we encounter in classrooms shapes how we understand the world. When familiar stories dominate our education, other experiences can become invisible.</p>
+                    <p>This exhibition brings together original research, student perspectives and a sculptural response to examine whose stories are preserved in higher education.</p>
+                </div>
+            </section>
+
+            <section id="context">
+                <p class="eyebrow">01 — THE WEAPONIZATION OF NOSTALGIA</p>
+                <h2>When Remembering Becomes Exclusion.</h2>
+                <div class="explore">
+                    <div>
+                        <p>Nostalgia is often understood as a longing for the past. My research examines how it can also reinforce dominant cultural narratives when educational institutions repeatedly prioritize familiar works and perspectives.</p>
+                        <p>As a Black woman studying film and television, I began questioning why stories of Black adversity and oppression were so familiar in my education, while contemporary and everyday African American experiences received less attention.</p>
+                        <p>The issue is not that difficult histories should be removed. It is that they should not become the only lens through which Black life is understood.</p>
+                    </div>
+                    <div class="panel">
+                        <p class="eyebrow">THE ORIGINAL RESEARCH / APRIL 2025</p>
+                        <h3>Universities’ Weaponization Of Nostalgia</h3>
+                        <p>My paper examines representation, cultural hegemony and exclusion through curriculum analysis, a comparison of institutional contexts and an original student survey.</p>
+                        <a class="cta" href="https://21ec4400-e84e-4cef-8027-415b4ce18185.usrfiles.com/ugd/eb601c_6f590cba16ec40c0a627db18189f8b5b.pdf" target="_blank" rel="noopener">Read the research paper ↗</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dark" id="survey">
+                <p class="eyebrow">02 — THE STUDENT PERSPECTIVE</p>
+                <h2>152 Students. Seven Universities.</h2>
+                <p>In April 2025, I surveyed students about representation and nostalgia in their education. Select a finding to explore its meaning.</p>
+                <div id="stats">
+                    <button aria-pressed="false" class="stat" onclick="showFinding(0)"><strong>68%</strong>Felt authentic African American narratives were not represented<span class="track"><span class="fill" style="width: 68%"></span></span></button>
+                    <button aria-pressed="false" class="stat" onclick="showFinding(1)"><strong>75%</strong>Observed classroom material romanticizing shameful periods<span class="track"><span class="fill" style="width: 75%"></span></span></button>
+                    <button aria-pressed="false" class="stat" onclick="showFinding(2)"><strong>82%</strong>Wanted a more inclusive curriculum<span class="track"><span class="fill" style="width: 82%"></span></span></button>
+                </div>
+                <p aria-live="polite" id="stat-detail">Select a finding above.</p>
+                <small>Original survey, April 2025. These reported percentages describe respondents, not all university students. Raw responses and sampling details are not available here.</small>
+                <blockquote>“I just want more Black characters where their Blackness isn't their defining character trait.”<cite>— Anonymous survey respondent</cite></blockquote>
+            </section>
+
+            <section id="artist">
+                <p class="eyebrow">03 — THE ARTISTIC RESPONSE</p>
+                <div class="artist">
+                    <img alt="Close-up of colorful Black cinema images at the base of the sculpture" src="https://static.wixstatic.com/media/eb601c_43ece8c7d46d44b4bf548ea1dec39335~mv2.jpg"/>
+                    <div>
+                        <h2>Tudy’s Weeping Willow.</h2>
+                        <p>To translate my research into a physical experience, I created a willow sculpture that contrasts dominant cinematic narratives with the richness of Black cinema.</p>
+                        <p>My late grandfather called me Tudy. The weeping willows of Mississippi, his home state, inspired this sculpture as a symbol of grief, resilience and renewal.</p>
+                        <p>I created the piece using cardboard, paper bags, a wipe container, paint, construction paper and string. The contrast between monochrome branches and colorful roots asks us to reconsider whose stories are preserved.</p>
+                        <p>As a filmmaker and creative storyteller, I want to celebrate the complexity of Black life beyond familiar narratives of adversity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="explore">
+                <p class="eyebrow">04 — EXPLORE THE WILLOW</p>
+                <h2>Every Part Tells A Story.</h2>
+                <p>Select a part of the tree to uncover its meaning.</p>
+                <div class="explore">
+                    <div class="tree">
+                        <img alt="The original willow sculpture" src="https://static.wixstatic.com/media/eb601c_d2cf97b5198b453a9ad6f51242e818ae~mv2.jpg"/>
+                        <button class="hot branches" data-part="0" onclick="showPart(0)">01 Branches</button>
+                        <button class="hot trunk" data-part="1" onclick="showPart(1)">02 Trunk</button>
+                        <button class="hot roots" data-part="2" onclick="showPart(2)">03 Roots</button>
+                    </div>
+                    <div aria-live="polite" class="panel">
+                        <p class="eyebrow" id="part-label">01 / THE BRANCHES</p>
+                        <h3 id="part-title">The Narratives We Inherit</h3>
+                        <p id="part-text">The black-and-white photographs hanging from the branches represent the dominant cinematic narratives celebrated in my education. Nostalgia can make familiar works seem indispensable, even when other perspectives remain overlooked.</p>
+                        <button id="next" onclick="nextPart()">Explore next part →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="growth">
+                <p class="eyebrow">05 — NEW GROWTH</p>
+                <h2>Reimagine The Curriculum.</h2>
+                <p>If you could shape a film and media curriculum, what would you prioritize? Select the changes you would make.</p>
+                <div id="choices">
+                    <label class="choice"><input onchange="reflect()" type="checkbox"/>Include everyday Black experiences in core curricula</label>
+                    <label class="choice"><input onchange="reflect()" type="checkbox"/>Integrate contemporary films and literature</label>
+                    <label class="choice"><input onchange="reflect()" type="checkbox"/>Equip educators to critically examine nostalgic media</label>
+                    <label class="choice"><input onchange="reflect()" type="checkbox"/>Involve students in curriculum review</label>
+                </div>
+                <p aria-live="polite" id="reflection">Your choices will appear here.</p>
+                <button id="reset" onclick="resetChoices()">Reset choices</button>
+                <h3>Beyond A Single Story.</h3>
+                <p>The goal is not to erase history, but to expand the stories we preserve, teach and celebrate.</p>
+            </section>
+
+            <section id="sources">
+                <p class="eyebrow">06 — RESEARCH &amp; REFERENCES</p>
+                <h2>Further Reading</h2>
+                <p>bell hooks. <em>Black Looks: Race and Representation.</em> South End Press, 1992.</p>
+                <p>Stuart Hall. “Encoding/Decoding.” <em>Culture, Media, Language.</em> Routledge, 1980, pp. 117–127.</p>
+                <p>Tara J. Yosso. <a href="https://doi.org/10.1080/01956050209605559">“Critical Race Media Literacy: Challenging Deficit Discourse about Chicanas/os.”</a> 2002.</p>
+                <p>Olivia S. Watson. <em>Universities’ Weaponization of Nostalgia: African American Narratives and the Danger of a Single Story.</em> April 2025. Original research and student survey. <a href="https://21ec4400-e84e-4cef-8027-415b4ce18185.usrfiles.com/ugd/eb601c_6f590cba16ec40c0a627db18189f8b5b.pdf" target="_blank" rel="noopener">Read the paper.</a></p>
+            </section>
+        </main>
+        <footer>© 2026 Olivia S. Watson <a href="#home">Back to top ↑</a></footer>
+        <script src="script.js"></script>
+    </body>
+</html>
