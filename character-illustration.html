@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Illustration | Creative Code</title>
+  <meta name="description" content="Change hair, expression, background color, face color and eye size on a simple illustrated character.">
+  <style>
+    * {box-sizing:border-box;}
+    body {margin:0;background:#a57491;color:#fff7f5;font:16px/1.5 Arial,sans-serif;}
+    main {max-width:920px;margin:30px auto;padding:0 18px;}
+    a {color:inherit;}
+    h1 {font:italic 40px Georgia,serif;margin-bottom:10px;}
+    .layout {display:grid;grid-template-columns:270px 1fr;gap:20px;margin-top:20px;}
+    .settings {padding:20px;background:#593d52;border:1px solid #d6b5c6;border-radius:7px;}
+    label {display:block;margin-bottom:17px;}
+    label input, label select {display:block;width:100%;margin-top:6px;}
+    select {padding:7px;}
+    canvas {width:100%;height:auto;background:#f6e8ed;border-radius:7px;}
+    @media(max-width:700px){.layout{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#code">← Back to Creative Code</a>
+    <h1>Character Illustration</h1>
+    <p>Build a simple character portrait from geometric shapes. Change the expression, eye size and colors to explore how a drawing is assembled from reusable functions.</p>
+    <div class="layout">
+      <div class="settings">
+        <label>Face color <input type="color" id="skin" value="#c87f63"></label>
+        <label>Background <input type="color" id="background" value="#eed8e3"></label>
+        <label>Eye size <input type="range" id="eyes" min="8" max="27" value="15"></label>
+        <label>Mouth <select id="mouth"><option value="smile">Smile</option><option value="neutral">Neutral</option><option value="surprised">Surprised</option></select></label>
+        <label>Hair <select id="hair"><option value="curly">Curly</option><option value="short">Short</option></select></label>
+      </div>
+      <canvas id="portrait" width="520" height="540" aria-label="Character illustration canvas"></canvas>
+    </div>
+  </main>
+  <script>
+    const canvas = document.getElementById('portrait');
+    const ctx = canvas.getContext('2d');
+    const controls = ['skin', 'background', 'eyes', 'mouth', 'hair'];
+    const get = id => document.getElementById(id).value;
+
+    function ellipse(x, y, width, height, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, width, height, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawHair() {
+      ellipse(260, 268, 170, 196, '#261c29');
+      if (get('hair') === 'curly') {
+        for (let i = 0; i < 12; i++) {
+          const angle = i / 11 * Math.PI;
+          ellipse(260 + Math.cos(angle) * 154, 244 - Math.sin(angle) * 164, 41, 48, '#261c29');
+        }
+      } else {
+        ellipse(260, 156, 153, 79, '#261c29');
+      }
+    }
+
+    function drawFace() {
+      ellipse(260, 273, 133, 163, get('skin'));
+      ellipse(128, 282, 17, 35, get('skin'));
+      ellipse(392, 282, 17, 35, get('skin'));
+    }
+
+    function drawEyes() {
+      const size = Number(get('eyes'));
+      for (const x of [210, 310]) {
+        ellipse(x, 264, size + 14, size + 6, '#fff');
+        ellipse(x, 264, size * .65, size * .65, '#472e2a');
+        ellipse(x + 3, 260, 4, 4, '#fff');
+        ctx.beginPath();
+        ctx.ellipse(x, 265, size + 18, size + 13, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = '#34232c';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#34232c';
+      ctx.fillRect(252, 263, 16, 5);
+    }
+
+    function drawNose() {
+      ctx.beginPath();
+      ctx.moveTo(260, 285);
+      ctx.lineTo(250, 326);
+      ctx.lineTo(268, 328);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#8a4d43';
+      ctx.stroke();
+    }
+
+    function drawMouth() {
+      const expression = get('mouth');
+      ctx.strokeStyle = '#71353d';
+      ctx.fillStyle = '#71353d';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      if (expression === 'smile') {
+        ctx.arc(260, 332, 39, .2, Math.PI - .2);
+        ctx.stroke();
+      } else if (expression === 'neutral') {
+        ctx.moveTo(227, 362);
+        ctx.lineTo(293, 362);
+        ctx.stroke();
+      } else {
+        ctx.ellipse(260, 360, 15, 23, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = get('background');
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ellipse(260, 510, 180, 100, '#4a3246');
+      drawHair();
+      drawFace();
+      drawEyes();
+      drawNose();
+      drawMouth();
+    }
+
+    controls.forEach(id => document.getElementById(id).addEventListener('input', draw));
+    draw();
+  </script>
+</body>
+</html>
