@@ -8,13 +8,13 @@ const parts = [
     ],
     [
         'THE TRUNK',
-        'The Institution That Holds The Stories',
-        'The trunk represents universities and the ways in which educational institutions can reinforce dominant cultural narratives through nostalgia. The stories they preserve and repeat influence which perspectives students encounter.'
+        'The Structures That Sustain Memory',
+        'The trunk represents the educational structures that shape what students encounter. My research examines how recurring curricular choices can reinforce a narrow cultural memory. Explore the student survey below.'
     ],
     [
         'THE ROOTS',
-        'The Stories That Deserve To Grow',
-        'The colorful images at the roots represent the richness and complexity of Black cinema and African American experiences. They remind us that Black stories can be about joy, family, friendship, love and everyday life—not only oppression or survival.'
+        'The Stories Beneath The Surface',
+        'The colorful images at the base celebrate Black films, filmmakers and actors. Black life encompasses joy, humor, ambition, relationships and ordinary experiences, not only oppression or survival.'
     ]
 ];
 
