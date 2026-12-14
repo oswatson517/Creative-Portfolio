@@ -27,18 +27,12 @@ function draw() {
   if (currentStroke.length) drawStroke({ points: currentStroke, color: brushColor, size: brushSize });
 
   noStroke();
-  fill(255);
-  textSize(15);
-  text('QUICK DRAW PLAYGROUND', 20, 28);
-  fill(195, 201, 219);
-  textSize(12);
-  text('Drag to draw  •  1–6 colors  •  ↑/↓ size  •  C clear', 20, 48);
   fill(brushColor);
   circle(width - 30, 26, brushSize * 2 + 8);
 }
 
 function positionInCanvas() {
-  return mouseX >= 0 && mouseX < width && mouseY >= 60 && mouseY < height;
+  return mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height;
 }
 
 function mousePressed() {
