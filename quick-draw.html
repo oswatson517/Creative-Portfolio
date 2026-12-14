@@ -22,18 +22,15 @@
   <main>
     <a href="./index.html#code">← Back to Creative Code</a>
     <h1>Quick Draw Playground</h1>
-    <p>Draw with your mouse or finger. Try different colors and brush sizes, turn on the grid, or save your art.</p>
+    <p>Draw with your mouse or finger. Change colors and brush sizes, or clear the canvas to start over.</p>
     <div class="toolbar">
       <button id="color">Change color</button>
       <button id="smaller">Smaller brush</button>
       <button id="bigger">Bigger brush</button>
-      <button id="grid">Grid</button>
-      <button id="undo">Undo</button>
       <button id="clear">Clear</button>
-      <button id="save">Save PNG</button>
     </div>
     <div id="canvas-holder" class="canvas-wrap"></div>
-    <p class="hint">Keyboard: 1–6 colors · ↑/↓ brush size · G grid · U undo · C clear · S save</p>
+    <p class="hint">Keyboard: 1–6 colors · ↑/↓ brush size · C clear</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
   <script src="./quick-draw-sketch.js"></script>
