@@ -3,7 +3,6 @@ let currentStroke = [];
 let brushColor;
 let brushSize = 5;
 let drawing = false;
-let showGrid = false;
 const colors = ['#ff6685', '#ffc66d', '#70e0c3', '#77bafc', '#c5a0ff', '#ffffff'];
 let colorIndex = 0;
 
@@ -18,15 +17,11 @@ function setup() {
   });
   document.getElementById('smaller').addEventListener('click', () => brushSize = max(1, brushSize - 2));
   document.getElementById('bigger').addEventListener('click', () => brushSize = min(25, brushSize + 2));
-  document.getElementById('grid').addEventListener('click', () => showGrid = !showGrid);
-  document.getElementById('undo').addEventListener('click', () => strokes.pop());
   document.getElementById('clear').addEventListener('click', () => strokes = []);
-  document.getElementById('save').addEventListener('click', () => saveCanvas('my-quick-draw', 'png'));
 }
 
 function draw() {
   background(23, 26, 43);
-  if (showGrid) drawGrid();
 
   for (const savedStroke of strokes) drawStroke(savedStroke);
   if (currentStroke.length) drawStroke({ points: currentStroke, color: brushColor, size: brushSize });
@@ -37,7 +32,7 @@ function draw() {
   text('QUICK DRAW PLAYGROUND', 20, 28);
   fill(195, 201, 219);
   textSize(12);
-  text('Drag to draw  •  1–6 colors  •  ↑/↓ size  •  G grid  •  U undo  •  C clear  •  S save', 20, 48);
+  text('Drag to draw  •  1–6 colors  •  ↑/↓ size  •  C clear', 20, 48);
   fill(brushColor);
   circle(width - 30, 26, brushSize * 2 + 8);
 }
@@ -91,10 +86,7 @@ function keyPressed() {
   }
   if (keyCode === UP_ARROW) brushSize = min(25, brushSize + 2);
   if (keyCode === DOWN_ARROW) brushSize = max(1, brushSize - 2);
-  if (key === 'g' || key === 'G') showGrid = !showGrid;
-  if (key === 'u' || key === 'U') strokes.pop();
   if (key === 'c' || key === 'C') strokes = [];
-  if (key === 's' || key === 'S') saveCanvas('my-quick-draw', 'png');
 }
 
 function drawStroke(strokeData) {
@@ -106,11 +98,4 @@ function drawStroke(strokeData) {
   beginShape();
   for (const point of strokeData.points) vertex(point.x, point.y);
   endShape();
-}
-
-function drawGrid() {
-  stroke(57, 63, 81);
-  strokeWeight(1);
-  for (let x = 0; x < width; x += 25) line(x, 60, x, height);
-  for (let y = 60; y < height; y += 25) line(0, y, width, y);
 }
