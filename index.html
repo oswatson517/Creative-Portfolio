@@ -496,6 +496,74 @@ footer {
       @media (max-width: 680px) {
         .hero-photo-stack { width: 100%; max-width: 330px; margin: 0 auto 20px; }
       }
+  
+      /* Portfolio previews */
+      .work-thumb {
+        display: block;
+        position: relative;
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        padding: 0;
+        overflow: hidden;
+        background: #3b2937;
+        text-decoration: none;
+      }
+      .work-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .25s ease;
+      }
+      .work-thumb:hover img { transform: scale(1.04); }
+      .work-thumb span {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        font: 600 12px "DM Sans", sans-serif;
+        color: white;
+        background: #3b2937df;
+        padding: 7px 10px;
+        border-radius: 3px;
+      }
+      /* Creative Code */
+      #code .code-intro { max-width: 750px; }
+      #code .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #code .code-card {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #e8c7d7;
+        border-radius: 7px;
+        background: #fffafc;
+        color: #3b2937;
+      }
+      .code-visual { width: 100%; aspect-ratio: 16 / 8; overflow: hidden; background: #f1e0e9; }
+      #code .code-visual img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
+      .code-graphic {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font: italic 28px Georgia, serif;
+        letter-spacing: .08em;
+        background: linear-gradient(120deg, #473047, #a57491 60%, #dbc0ce);
+        color: #fff7f5;
+      }
+      .code-content { display: flex; flex: 1; flex-direction: column; padding: 20px 24px 24px; }
+      .code-type { font-size: 11px; letter-spacing: .12em; color: #755267; text-transform: uppercase; }
+      #code .code-content h3 { margin: 8px 0 12px; font: italic 26px Georgia, serif; }
+      #code .code-content p { font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+      #code .code-content .code-detail { font-size: 12px; margin-bottom: 9px; }
+      .code-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: auto; padding-top: 16px; }
+      #code .code-actions a { font-size: 13px; font-weight: 600; }
+      #code .code-actions .try-link { background: #593d52; color: white; padding: 10px 13px; border-radius: 4px; text-decoration: none; }
+      #code .code-actions .try-link:hover { background: #765369; }
+      @media (max-width: 680px) {
+        #code .code-grid { grid-template-columns: 1fr; }
+      }
   </style>
 </head>
 <body>
@@ -561,7 +629,10 @@ footer {
       <h2>Producing</h2>
       <div class="work-grid">
         <article class="work-card">
-          <div class="work-thumb"><span>You Called</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_4511c140f96b45cb9987fda174c3d478~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for You Called">
+            <img src="https://static.wixstatic.com/media/eb601c_4511c140f96b45cb9987fda174c3d478~mv2.jpg" alt="You Called project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>You Called</h3>
             <p>A hopeless romantic repeatedly chases new connections while overlooking the devoted best friend who has secretly been in love with her, forcing her to confront what—and who—has been in front of her all along.</p>
@@ -570,7 +641,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>Without Her</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_8717c78e53cb48b4b0573e55c4d7bff7~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Without Her">
+            <img src="https://static.wixstatic.com/media/eb601c_8717c78e53cb48b4b0573e55c4d7bff7~mv2.jpg" alt="Without Her project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Without Her</h3>
             <p>Following their mother’s death, two sisters struggle to navigate grief and the fear of separation as one prepares to move forward with her life.</p>
@@ -579,7 +653,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>Paperback Blues</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_3c71884c75d14807b26d11bcd80d9712~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Paperback Blues">
+            <img src="https://static.wixstatic.com/media/eb601c_3c71884c75d14807b26d11bcd80d9712~mv2.jpg" alt="Paperback Blues project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Paperback Blues</h3>
             <p>A hopeless romantic with a crush on her coworker must learn to separate her idealized fantasies of love from the messiness of real relationships.</p>
@@ -588,7 +665,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>A Cold Read</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_58834e2fcd864758965a84bc6373eeb0~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for A Cold Read">
+            <img src="https://static.wixstatic.com/media/eb601c_58834e2fcd864758965a84bc6373eeb0~mv2.jpg" alt="A Cold Read project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>A Cold Read</h3>
             <p>A perfectionist aspiring actress struggles to find authenticity in a competitive acting industry where raw talent matters more than appearances.</p>
@@ -597,7 +677,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>Break Left</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_3f1edee0384a4a56a8497c60b9226cb6~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Break Left">
+            <img src="https://static.wixstatic.com/media/eb601c_3f1edee0384a4a56a8497c60b9226cb6~mv2.jpg" alt="Break Left project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Break Left</h3>
             <p>A college basketball recruit reconnects with a childhood crush while navigating the tension between her personal desires and her family’s expectations.</p>
@@ -611,7 +694,10 @@ footer {
       <h2>Art Department</h2>
       <div class="work-grid">
         <article class="work-card">
-          <div class="work-thumb"><span>The King in Yellow</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_48ddd940928841c7a07e45656f82503e~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for The King in Yellow">
+            <img src="https://static.wixstatic.com/media/eb601c_48ddd940928841c7a07e45656f82503e~mv2.jpg" alt="The King in Yellow project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>The King in Yellow</h3>
             <p>The pursuit of great art—under pressure, exploitation, or obsession—consumes creators, blurring the line between performance and identity.</p>
@@ -620,7 +706,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>A Period Piece</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_a51e34a6001e4e479c04d1dc859e39e2~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for A Period Piece">
+            <img src="https://static.wixstatic.com/media/eb601c_a51e34a6001e4e479c04d1dc859e39e2~mv2.jpg" alt="A Period Piece project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>A Period Piece</h3>
             <p>A young girl experiences the horror and embarrassment of getting her first period in a surreal, exaggerated nightmare, until an unexpected act of kindness offers relief.</p>
@@ -629,7 +718,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>Beast</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_00ea250b765d43ab95ebf09fbba5beef~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Beast">
+            <img src="https://static.wixstatic.com/media/eb601c_00ea250b765d43ab95ebf09fbba5beef~mv2.jpg" alt="Beast project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Beast</h3>
             <p>When a family adopts a strange little dog that grows uglier and more chaotic by the day, the young daughter takes matters into her own hands.</p>
@@ -643,7 +735,10 @@ footer {
       <h2>Photography</h2>
       <div class="work-grid">
         <article class="work-card">
-          <div class="work-thumb"><span>A Pick Is Worth a Thousand Strands</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_4b4c14969b8c46f59f7e56ec524755fd~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for A Pick Is Worth a Thousand Strands">
+            <img src="https://static.wixstatic.com/media/eb601c_4b4c14969b8c46f59f7e56ec524755fd~mv2.jpg" alt="A Pick Is Worth a Thousand Strands project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>A Pick Is Worth a Thousand Strands</h3>
             <p>A documentary examining the beauty supply industry, its relationship with Asian business owners and the Black consumers and culture that sustain it, and questions of representation and community responsibility.</p>
@@ -652,7 +747,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>International Ammunition</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_ef74ce05608143cbbbea5bfab19f530b~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for International Ammunition">
+            <img src="https://static.wixstatic.com/media/eb601c_ef74ce05608143cbbbea5bfab19f530b~mv2.jpg" alt="International Ammunition project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>International Ammunition</h3>
             <p>A documentary featuring international Columbia College Chicago students reflecting on violence in Chicago and in their home countries, and how cultural perspectives shape those experiences.</p>
@@ -666,7 +764,10 @@ footer {
       <h2>Public Relations / Social Media &amp; Digital Strategy</h2>
       <div class="work-grid">
         <article class="work-card">
-          <div class="work-thumb"><span>Bratz — Brand Audit</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_0ff7918fbae140dd803622532084f847~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Bratz — Brand Audit">
+            <img src="https://static.wixstatic.com/media/eb601c_0ff7918fbae140dd803622532084f847~mv2.jpg" alt="Bratz — Brand Audit project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Bratz — Brand Audit</h3>
             <p>A review of Bratz’s brand identity, positioning, and digital presence, examining how the brand communicates its personality and connects with its target audience.</p>
@@ -675,7 +776,10 @@ footer {
         </article>
 
         <article class="work-card">
-          <div class="work-thumb"><span>Wilson — Communication Audit</span></div>
+          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_a69d4f07275e4f70ab8836b6f27f16e7~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Wilson — Communication Audit">
+            <img src="https://static.wixstatic.com/media/eb601c_a69d4f07275e4f70ab8836b6f27f16e7~mv2.jpg" alt="Wilson — Communication Audit project preview from original portfolio" loading="lazy">
+            <span>View preview ↗</span>
+          </a>
           <div class="work-copy">
             <h3>Wilson — Communication Audit</h3>
             <p>An evaluation of Wilson Sporting Goods’ communication strategies across its platforms, examining brand messaging, audience engagement, and consistency.</p>
@@ -688,11 +792,88 @@ footer {
     <!-- Creative Code -->
     <section id="code" class="section">
       <h2>Creative Code</h2>
-      <div class="code-grid"><article class="code-card"><img src="./bouncing%20balls.png" alt="Bouncing Ball Simulation screenshot" loading="lazy"><h3>Bouncing Ball Simulation</h3><p>Creative coding and animation</p></article>
-<article class="code-card"><img src="./Weather%20Data%20Visualization.png" alt="Weather Data Visualization screenshot" loading="lazy"><h3>Weather Data Visualization</h3><p>JavaScript and weather data</p></article>
-<article class="code-card"><img src="./Data%20Visualization.png" alt="Data Visualization screenshot" loading="lazy"><h3>Data Visualization</h3><p>Data visualization classwork</p></article>
-<article class="code-card"><div class="preview">Film Trivia Practice</div><h3>Film Trivia Practice</h3><p>An interactive film trivia exercise with JavaScript.</p><a href="./film-trivia.html">Open demo</a></article>
-<article class="code-card"><div class="preview">Quick Draw Practice</div><h3>Quick Draw Practice</h3><p>A simple drawing canvas experiment using JavaScript.</p><a href="./quick-draw.html">Open demo</a></article>
+      <p class="code-intro">Interactive experiments in animation, drawing, and visual design. Choose a project to try it in your browser or explore its code on GitHub.</p>
+      <div class="code-grid">
+        <article class="code-card">
+          <div class="code-visual">
+            <div class="code-graphic">DRAW / COLOR / SAVE</div>
+          </div>
+          <div class="code-content">
+            <span class="code-type">p5.js Sketch</span>
+            <h3>Quick Draw Playground</h3>
+            <p>Expanded a p5.js drawing exercise into a canvas with selectable colors, brush sizes, an optional grid, undo, clear, and PNG export. Arrays store drawing points, while reusable functions redraw each stroke.</p>
+            <p class="code-detail"><strong>Technologies:</strong> p5.js · JavaScript · HTML/CSS</p>
+            <p class="code-detail"><strong>Skills:</strong> Arrays, custom functions, mouse and touch input, 2D drawing</p>
+            <div class="code-actions">
+              <a class="try-link" href="./quick-draw.html">Try the project ↗</a>
+              <a href="https://github.com/oswatson517/Creative-Portfolio/blob/main/quick-draw-sketch.js" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="code-card">
+          <div class="code-visual">
+            <img src="./bouncing%20balls.png" alt="Bouncing Ball Playground preview" loading="lazy">
+          </div>
+          <div class="code-content">
+            <span class="code-type">Canvas Animation</span>
+            <h3>Bouncing Ball Playground</h3>
+            <p>Turned a bouncing-ball animation into a physics playground. Add balls, change gravity and bounce strength, and pause or restart the motion. Each frame calculates velocity, position, and wall collisions.</p>
+            <p class="code-detail"><strong>Technologies:</strong> JavaScript · HTML5 Canvas · CSS</p>
+            <p class="code-detail"><strong>Skills:</strong> Animation loops, motion, collision logic, interactive controls</p>
+            <div class="code-actions">
+              <a class="try-link" href="./bouncing-balls.html">Try the project ↗</a>
+              <a href="https://github.com/oswatson517/Creative-Portfolio/blob/main/bouncing-balls.html" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="code-card">
+          <div class="code-visual">
+            <div class="code-graphic">SHAPES / FEATURES</div>
+          </div>
+          <div class="code-content">
+            <span class="code-type">Interactive Illustration</span>
+            <h3>Character Illustration Lab</h3>
+            <p>Built a shape-based character portrait using separate functions for facial features. Change the eyes, expression, hair, and color choices, then save the illustration as a PNG.</p>
+            <p class="code-detail"><strong>Technologies:</strong> JavaScript · HTML5 Canvas</p>
+            <p class="code-detail"><strong>Skills:</strong> Modular functions, geometry, coordinates, color values</p>
+            <div class="code-actions">
+              <a class="try-link" href="./character-lab.html">Try the project ↗</a>
+              <a href="https://github.com/oswatson517/Creative-Portfolio/blob/main/character-lab.html" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="code-card">
+          <div class="code-visual">
+            <div class="code-graphic">LIGHT / PALETTE</div>
+          </div>
+          <div class="code-content">
+            <span class="code-type">Color &amp; Environment Study</span>
+            <h3>Production Design Color Lab</h3>
+            <p>Designed a simple room mockup where visitors switch between visual palettes, adjust the lighting, and copy color values. CSS variables connect the set's appearance to JavaScript controls.</p>
+            <p class="code-detail"><strong>Technologies:</strong> HTML · CSS · JavaScript</p>
+            <p class="code-detail"><strong>Skills:</strong> Color theory, CSS variables, events, DOM updates</p>
+            <div class="code-actions">
+              <a class="try-link" href="./color-lab.html">Try the project ↗</a>
+              <a href="https://github.com/oswatson517/Creative-Portfolio/blob/main/color-lab.html" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+        </article>
+        <article class="code-card">
+          <div class="code-visual">
+            <div class="code-graphic">QUIZ / SCORE</div>
+          </div>
+          <div class="code-content">
+            <span class="code-type">Interactive Quiz</span>
+            <h3>Film Trivia Practice</h3>
+            <p>Created a short multiple-choice quiz covering filmmaking terms. JavaScript checks each answer, displays feedback, tracks the score, and moves between questions using an array of objects.</p>
+            <p class="code-detail"><strong>Technologies:</strong> HTML · CSS · JavaScript</p>
+            <p class="code-detail"><strong>Skills:</strong> Arrays and objects, conditionals, event listeners, state</p>
+            <div class="code-actions">
+              <a class="try-link" href="./film-trivia.html">Try the project ↗</a>
+              <a href="https://github.com/oswatson517/Creative-Portfolio/blob/main/film-trivia.html" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
