@@ -577,6 +577,33 @@ footer {
       }
       .presentation-action a:hover { background: #473047; }
       .presentation-action a:focus-visible { outline: 3px solid #a57491; outline-offset: 3px; }
+  
+      /* Videos */
+      .work-video {
+        display: block;
+        padding: 0;
+        overflow: hidden;
+        background: #241923;
+      }
+      .work-video video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: #241923;
+      }
+      .video-action { margin: 16px 0 0; }
+      .video-action a {
+        display: inline-block;
+        border: 1px solid currentColor;
+        border-radius: 4px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .video-action a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -654,38 +681,47 @@ footer {
         </article>
 
         <article class="work-card">
-          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_8717c78e53cb48b4b0573e55c4d7bff7~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Without Her">
-            <img src="https://static.wixstatic.com/media/eb601c_8717c78e53cb48b4b0573e55c4d7bff7~mv2.jpg" alt="Without Her project preview from original portfolio" loading="lazy">
-            <span>View preview ↗</span>
-          </a>
+          <div class="work-thumb work-video">
+            <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/eb601c_8717c78e53cb48b4b0573e55c4d7bff7~mv2.jpg" aria-label="Without Her video preview">
+              <source src="https://video.wixstatic.com/video/eb601c_4031e93a3c194bf5afc847749730a419/file">
+              Your browser cannot play this video.
+            </video>
+          </div>
           <div class="work-copy">
             <h3>Without Her</h3>
             <p>Following their mother’s death, two sisters struggle to navigate grief and the fear of separation as one prepares to move forward with her life.</p>
             <p class="meta"><strong>Role:</strong> Line Producer<br><strong>Status:</strong> Released via YouTube</p>
+            <p class="video-action"><a href="https://video.wixstatic.com/video/eb601c_4031e93a3c194bf5afc847749730a419/file" target="_blank" rel="noopener noreferrer">Open video separately ↗</a></p>
           </div>
         </article>
 
         <article class="work-card">
-          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_3c71884c75d14807b26d11bcd80d9712~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Paperback Blues">
-            <img src="https://static.wixstatic.com/media/eb601c_3c71884c75d14807b26d11bcd80d9712~mv2.jpg" alt="Paperback Blues project preview from original portfolio" loading="lazy">
-            <span>View preview ↗</span>
-          </a>
+          <div class="work-thumb work-video">
+            <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/eb601c_3c71884c75d14807b26d11bcd80d9712~mv2.jpg" aria-label="Paperback Blues video preview">
+              <source src="https://video.wixstatic.com/video/eb601c_137c49728abb41c6bdd621271b0a5227/file">
+              Your browser cannot play this video.
+            </video>
+          </div>
           <div class="work-copy">
             <h3>Paperback Blues</h3>
             <p>A hopeless romantic with a crush on her coworker must learn to separate her idealized fantasies of love from the messiness of real relationships.</p>
             <p class="meta"><strong>Role:</strong> Line Producer<br><strong>Status:</strong> Post-production</p>
+            <p class="video-action"><a href="https://video.wixstatic.com/video/eb601c_137c49728abb41c6bdd621271b0a5227/file" target="_blank" rel="noopener noreferrer">Open video separately ↗</a></p>
           </div>
         </article>
 
         <article class="work-card">
-          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_58834e2fcd864758965a84bc6373eeb0~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for A Cold Read">
-            <img src="https://static.wixstatic.com/media/eb601c_58834e2fcd864758965a84bc6373eeb0~mv2.jpg" alt="A Cold Read project preview from original portfolio" loading="lazy">
-            <span>View preview ↗</span>
-          </a>
+          <div class="work-thumb work-video">
+            <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/eb601c_58834e2fcd864758965a84bc6373eeb0~mv2.jpg" aria-label="A Cold Read video preview">
+              <source src="https://video.wixstatic.com/video/eb601c_f72c1ab9f3a4434d936d8540b27fcd90/file">
+              Your browser cannot play this video.
+            </video>
+          </div>
           <div class="work-copy">
             <h3>A Cold Read</h3>
             <p>A perfectionist aspiring actress struggles to find authenticity in a competitive acting industry where raw talent matters more than appearances.</p>
             <p class="meta"><strong>Role:</strong> Line Producer<br><strong>Status:</strong> Post-production</p>
+            <p class="video-action"><a href="https://video.wixstatic.com/video/eb601c_f72c1ab9f3a4434d936d8540b27fcd90/file" target="_blank" rel="noopener noreferrer">Open video separately ↗</a></p>
           </div>
         </article>
 
@@ -731,14 +767,17 @@ footer {
         </article>
 
         <article class="work-card">
-          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_00ea250b765d43ab95ebf09fbba5beef~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for Beast">
-            <img src="https://static.wixstatic.com/media/eb601c_00ea250b765d43ab95ebf09fbba5beef~mv2.jpg" alt="Beast project preview from original portfolio" loading="lazy">
-            <span>View preview ↗</span>
-          </a>
+          <div class="work-thumb work-video">
+            <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/eb601c_00ea250b765d43ab95ebf09fbba5beef~mv2.jpg" aria-label="Beast video preview">
+              <source src="https://video.wixstatic.com/video/eb601c_2f0d0a3e3c394a9cb6c7959d704d0fb7/file">
+              Your browser cannot play this video.
+            </video>
+          </div>
           <div class="work-copy">
             <h3>Beast</h3>
             <p>When a family adopts a strange little dog that grows uglier and more chaotic by the day, the young daughter takes matters into her own hands.</p>
             <p class="meta"><strong>Role:</strong> Production Designer<br><strong>Status:</strong> Pre-production (as listed in the original portfolio)</p>
+            <p class="video-action"><a href="https://video.wixstatic.com/video/eb601c_2f0d0a3e3c394a9cb6c7959d704d0fb7/file" target="_blank" rel="noopener noreferrer">Open video separately ↗</a></p>
           </div>
         </article>
       </div>
@@ -748,14 +787,17 @@ footer {
       <h2>Photography</h2>
       <div class="work-grid">
         <article class="work-card">
-          <a class="work-thumb" href="https://static.wixstatic.com/media/eb601c_4b4c14969b8c46f59f7e56ec524755fd~mv2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image preview for A Pick Is Worth a Thousand Strands">
-            <img src="https://static.wixstatic.com/media/eb601c_4b4c14969b8c46f59f7e56ec524755fd~mv2.jpg" alt="A Pick Is Worth a Thousand Strands project preview from original portfolio" loading="lazy">
-            <span>View preview ↗</span>
-          </a>
+          <div class="work-thumb work-video">
+            <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/eb601c_4b4c14969b8c46f59f7e56ec524755fd~mv2.jpg" aria-label="A Pick Is Worth a Thousand Strands video preview">
+              <source src="https://video.wixstatic.com/video/eb601c_ff4c30df86324dc6a8c9c3d9f62012f8/file">
+              Your browser cannot play this video.
+            </video>
+          </div>
           <div class="work-copy">
             <h3>A Pick Is Worth a Thousand Strands</h3>
             <p>A documentary examining the beauty supply industry, its relationship with Asian business owners and the Black consumers and culture that sustain it, and questions of representation and community responsibility.</p>
             <p class="meta"><strong>Role:</strong> Assistant Director &amp; Stills Photographer<br><strong>Status:</strong> Production</p>
+            <p class="video-action"><a href="https://video.wixstatic.com/video/eb601c_ff4c30df86324dc6a8c9c3d9f62012f8/file" target="_blank" rel="noopener noreferrer">Open video separately ↗</a></p>
           </div>
         </article>
 
