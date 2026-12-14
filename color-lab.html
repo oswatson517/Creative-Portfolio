@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Design Color Lab | Creative Code</title>
+  <style>
+    * {box-sizing:border-box;}
+    body {margin:0;background:#a57491;color:#fff7f5;font:16px/1.5 Arial,sans-serif;}
+    main {max-width:990px;margin:30px auto;padding:0 18px;}
+    a {color:inherit;}
+    h1 {font:italic 40px Georgia,serif;margin-bottom:10px;}
+    .controls {display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:22px 0;}
+    button {cursor:pointer;padding:10px 14px;background:#fff7f5;color:#3b2937;border:0;border-radius:5px;}
+    label {display:flex;align-items:center;gap:8px;}
+    .palette {display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0;}
+    .swatch {height:90px;border:2px solid #fff7f5;border-radius:4px;position:relative;cursor:pointer;}
+    .swatch span {position:absolute;bottom:0;left:0;right:0;padding:5px;text-align:center;background:#0009;color:#fff;font-size:12px;}
+    .room {position:relative;aspect-ratio:16/9;border:8px solid #f1d9e3;background:#d9c8b8;overflow:hidden;border-radius:5px;}
+    .room .wall {position:absolute;inset:0 0 32%;background:var(--wall);}
+    .room .floor {position:absolute;inset:68% 0 0;background:var(--floor);}
+    .room .window {position:absolute;left:8%;top:13%;width:24%;height:40%;border:10px solid var(--trim);background:linear-gradient(145deg,#b7d0db,#f5d9a1);}
+    .room .sofa {position:absolute;left:28%;bottom:17%;width:47%;height:27%;background:var(--accent);border-radius:38px 38px 10px 10px;box-shadow:8px 12px 0 #0002;}
+    .room .seat {position:absolute;left:24%;bottom:12%;width:55%;height:13%;background:var(--accent);border-radius:14px;}
+    .room .table {position:absolute;right:7%;bottom:10%;width:20%;height:9%;border-radius:40%;background:var(--trim);box-shadow:0 30px 0 -13px var(--trim);}
+    .room .lamp {position:absolute;left:13%;bottom:20%;height:29%;width:4px;background:var(--trim);}
+    .room .lamp::before {content:"";position:absolute;left:-24px;top:-22px;width:52px;height:45px;clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);background:var(--highlight);}
+    .note {font-size:13px;}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#code">← Back to Creative Code</a>
+    <h1>Production Design Color Lab</h1>
+    <p>Explore how color palettes change the mood of a set. Switch between visual styles, adjust the lighting, and click a color swatch to copy its hex value.</p>
+    <div class="controls">
+      <button data-palette="warm">Warm / Nostalgic</button>
+      <button data-palette="cool">Cool / Isolated</button>
+      <button data-palette="earth">Earth / Natural</button>
+      <button data-palette="dramatic">Dramatic</button>
+      <label>Lighting <input id="lighting" type="range" min="40" max="115" value="100"></label>
+    </div>
+    <div class="room" id="room" style="--wall:#b88a91;--floor:#72545f;--accent:#654053;--trim:#473047;--highlight:#f9d5ae;">
+      <div class="wall"></div>
+      <div class="floor"></div>
+      <div class="window"></div>
+      <div class="sofa"></div>
+      <div class="seat"></div>
+      <div class="lamp"></div>
+      <div class="table"></div>
+    </div>
+    <div class="palette" id="swatches"></div>
+    <p id="status" class="note" aria-live="polite">Choose a mood to see its palette.</p>
+  </main>
+  <script>
+    const palettes = {
+      warm: ['#b88a91', '#72545f', '#654053', '#473047', '#f9d5ae'],
+      cool: ['#8396a6', '#414d66', '#4a6375', '#263a4c', '#c1e0e9'],
+      earth: ['#9b9d83', '#685b45', '#586c51', '#3e483b', '#e4c693'],
+      dramatic: ['#533d52', '#211a2d', '#692f4d', '#231528', '#bd8c7e']
+    };
+    const room = document.getElementById('room');
+    const swatches = document.getElementById('swatches');
+    const status = document.getElementById('status');
+    const vars = ['--wall', '--floor', '--accent', '--trim', '--highlight'];
+
+    function showPalette(name) {
+      const values = palettes[name];
+      values.forEach((color, index) => room.style.setProperty(vars[index], color));
+      swatches.innerHTML = '';
+      values.forEach(color => {
+        const button = document.createElement('button');
+        button.className = 'swatch';
+        button.style.background = color;
+        button.setAttribute('aria-label', 'Copy color ' + color);
+        const label = document.createElement('span');
+        label.textContent = color;
+        button.appendChild(label);
+        button.addEventListener('click', () => {
+          navigator.clipboard?.writeText(color).then(() => {
+            status.textContent = color + ' copied to clipboard.';
+          }).catch(() => {
+            status.textContent = 'Color: ' + color;
+          });
+          if (!navigator.clipboard) status.textContent = 'Color: ' + color;
+        });
+        swatches.appendChild(button);
+      });
+      status.textContent = name[0].toUpperCase() + name.slice(1) + ' palette selected.';
+    }
+
+    document.querySelectorAll('[data-palette]').forEach(button => {
+      button.addEventListener('click', () => showPalette(button.dataset.palette));
+    });
+    document.getElementById('lighting').addEventListener('input', event => {
+      room.style.filter = 'brightness(' + event.target.value + '%)';
+    });
+    showPalette('warm');
+  </script>
+</body>
+</html>
